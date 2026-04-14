@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asistente RAG Técnico</title>
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">RAG</div>
+      <div class="brandText">
+        <div class="title">Asistente RAG Técnico</div>
+        <div class="subtitle">PDF + Web • Evidencias • Discrepancias • Auto-evaluación</div>
+      </div>
+    </div>
+
+    <div class="topActions">
+      <label class="controlLabel" for="mode-select">Modo</label>
+      <select id="mode-select" class="selectControl" title="Selecciona el motor">
+        <option value="auto">Auto</option>
+        <option value="basic">Basic</option>
+        <option value="agent">Agent</option>
+        <option value="advanced">Advanced</option>
+      </select>
+
+      <label class="controlLabel" for="theme-select">Tema</label>
+      <select id="theme-select" class="selectControl" title="Selecciona el tema">
+        <option value="auto">Automático</option>
+        <option value="dark">Oscuro</option>
+        <option value="light">Claro</option>
+      </select>
+
+      <div class="statusWrap">
+        <span class="statusDot"></span>
+        <span id="server-label">localhost:8000</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="chatWrap">
+      <div id="chat-container" class="chat">
+        <div class="message bot welcomeCard">
+          <div class="welcomeTop">
+            <span class="pill pill-soft">bienvenida</span>
+            <span class="pill pill-accent">listo</span>
+          </div>
+
+          <div class="welcomeBody">
+            <div>
+              <h2>Hola 👋</h2>
+              <p>Soy tu asistente RAG local para documentación técnica y consultas de Big Data/IA.</p>
+            </div>
+
+            <div class="welcomeChips">
+              <span class="quickChip">Kafka</span>
+              <span class="quickChip">Spark</span>
+              <span class="quickChip">Hadoop</span>
+              <span class="quickChip">Airflow</span>
+              <span class="quickChip">Docker</span>
+            </div>
+
+            <div class="welcomeGrid">
+              <div class="welcomeMiniCard">
+                <div class="welcomeMiniLabel">Modo recomendado</div>
+                <div class="welcomeMiniValue">Auto</div>
+              </div>
+              <div class="welcomeMiniCard">
+                <div class="welcomeMiniLabel">Motores disponibles</div>
+                <div class="welcomeMiniValue">Basic · Agent · Advanced</div>
+              </div>
+              <div class="welcomeMiniCard">
+                <div class="welcomeMiniLabel">Incluye</div>
+                <div class="welcomeMiniValue">Fuentes · Evidencias · Autoevaluación</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="composer">
+        <div class="composerHeader">
+          <div>
+            <div class="composerTitle">Haz una consulta</div>
+            <div class="composerSubtitle">Pregunta sobre documentación, versiones o comparativas técnicas.</div>
+          </div>
+
+          <div class="composerHeaderActions">
+            <button
+              type="button"
+              id="intent-toggle"
+              class="composerQuickToggle"
+              aria-expanded="false"
+              aria-controls="intent-panel"
+              title="Mostrar u ocultar consultas rápidas"
+            >
+              <span class="composerQuickToggleIcon">✦</span>
+              <span class="composerQuickToggleText">Sugerencias</span>
+            </button>
+
+            <span class="composerModeBadge" id="composer-mode-badge">modo auto</span>
+          </div>
+        </div>
+
+        <div
+          class="intentBar is-collapsed"
+          id="intent-panel"
+          aria-label="Consultas guiadas"
+          aria-hidden="true"
+        >
+          <div class="intentBarLabel">Consultas rápidas</div>
+          <div class="intentChips" id="intent-chips">
+            <button class="intentChip" type="button" data-template="Explica qué es [concepto o tecnología]." data-label="Definir">
+              <span class="intentChipIcon">⌘</span>
+              <span class="intentChipText">Definir</span>
+            </button>
+
+            <button class="intentChip" type="button" data-template="Hazme un resumen del contenido más relevante de los documentos cargados." data-label="Resumen">
+              <span class="intentChipIcon">◫</span>
+              <span class="intentChipText">Resumen</span>
+            </button>
+
+            <button class="intentChip" type="button" data-template="Compara [tecnología A] vs [tecnología B]." data-label="Comparar">
+              <span class="intentChipIcon">⇄</span>
+              <span class="intentChipText">Comparar</span>
+            </button>
+
+            <button class="intentChip" type="button" data-template="Busca información sobre [término]." data-label="Buscar término">
+              <span class="intentChipIcon">⌕</span>
+              <span class="intentChipText">Buscar término</span>
+            </button>
+
+            <button class="intentChip" type="button" data-template="Explícame en detalle [concepto o proceso]." data-label="Explicar">
+              <span class="intentChipIcon">✦</span>
+              <span class="intentChipText">Explicar</span>
+            </button>
+
+            <button class="intentChip intentChip--accent" type="button" data-template="¿Qué hora es?" data-label="Fecha / hora">
+              <span class="intentChipIcon">◷</span>
+              <span class="intentChipText">Fecha / hora</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="inputRow">
+          <div class="inputShell">
+            <input id="user-input" type="text" placeholder="Escribe tu pregunta... (ej: 'Compara [tecnología A] vs [tecnología B]')" />
+          </div>
+          <button id="send-btn" class="btn primary">
+            <span class="btnLabel">Enviar</span>
+            <span class="btnIcon">↗</span>
+          </button>
+        </div>
+
+        <div class="hint">
+          Recomendación: deja <span class="kbd">auto</span> para uso normal y fuerza un modo solo cuando quieras probar un motor concreto.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>

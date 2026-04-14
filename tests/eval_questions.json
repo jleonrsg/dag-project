@@ -1,0 +1,27 @@
+[
+  {
+    "question": "Explica qué es Apache Flume y cómo funciona (source, channel, sink). Pon un ejemplo.",
+    "expected_mode": "explain",
+    "expected_sources": "pdf"
+  },
+  {
+    "question": "Resume en 8 bullets los conceptos clave de Apache Flume.",
+    "expected_mode": "summary",
+    "expected_sources": "pdf"
+  },
+  {
+    "question": "Compara Memory Channel vs File Channel en una tabla y concluye.",
+    "expected_mode": "compare",
+    "expected_sources": "pdf"
+  },
+  {
+    "question": "En Flume, ¿cómo se conectan Source, Channel y Sink? Pon un ejemplo mínimo de configuración.",
+    "expected_mode": "explain",
+    "expected_sources": "pdf"
+  },
+  {
+    "question": "¿Cuál es la versión más reciente de Apache Flume? Da 3 bullets con fuentes y menciona discrepancias si las hay.",
+    "expected_mode": "summary",
+    "expected_sources": "hybrid"
+  }
+]

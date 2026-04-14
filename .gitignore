@@ -1,0 +1,65 @@
+# ── Entorno y credenciales ────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Python ────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ── Vectorstore Chroma (se regenera con ingest.py) ────────────
+chroma_db/
+db_chroma/
+*.chroma
+
+# ── Documentos privados (no subir PDFs/TXTs del corpus) ───────
+docs/
+# Si quieres incluir docs de ejemplo descomenta la siguiente línea:
+# !docs/ejemplo.pdf
+
+# ── Modelos y pesos descargados ───────────────────────────────
+*.gguf
+*.bin
+*.safetensors
+*.pt
+*.pth
+models/
+model_cache/
+.cache/
+
+# ── Sentence Transformers cache ───────────────────────────────
+sentence_transformers/
+
+# ── Tests y artefactos de testing ─────────────────────────────
+tests/__pycache__/
+.pytest_cache/
+htmlcov/
+.coverage
+coverage.xml
+
+# ── IDE ───────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ── Logs ──────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── R (si usas R en el proyecto) ──────────────────────────────
+.Rhistory
+.RData
+.Rproj.user/
